@@ -1,0 +1,82 @@
+{
+  "archived": "2026-12-03",
+  "original": "C:\\Users\\Lenovo\\.codex\\visualizations\\2026\\12\\02\\01a23460-75f5-7910-a4ea-621737a21982\\teacher-desktop",
+  "files": [
+    {
+      "file": "合并版设计说明.md",
+      "sha256": "e35b7828defd073daa5c5b2f80281b7ebe826299b1dffbcaa48acc1ffcd6b5e6"
+    },
+    {
+      "file": "design-qa.md",
+      "sha256": "6ebb4f74d8daaa49bd3d0287bf17fba8ac3cdd7e1d27515a6d1085911e0260a8"
+    },
+    {
+      "file": "index.html",
+      "sha256": "6ea43d55202cbe89cd5cbeabcd80d64de666a047a301c1c38138ad74f93bbc08"
+    },
+    {
+      "file": "interaction-results.json",
+      "sha256": "73537bbbf327f7d1a93b6a7f4283475a02a8f0a7c966f4a6fa137aa4ea30ff24"
+    },
+    {
+      "file": "merged-flow-results.json",
+      "sha256": "2b60cd284c8a48f5a0d4239b23ac5f17c2c6107be7aecb6cd1628f66a85f6b98"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "a1fc11e8ac05a7aaf9e163de74b59b0e06572e91c76f5e3c5938f56fd4f2544a"
+    },
+    {
+      "file": "package.json",
+      "sha256": "235fefacfe6cc412fcf695dafd240466fc5423a1186983c90e7987a8bc4b12b3"
+    },
+    {
+      "file": "README.md",
+      "sha256": "c4a9e76cc85578b467fc1b3110a9d1400c5d7e683987aeab3823ba0a5c9c6b66"
+    },
+    {
+      "file": "vite.config.mjs",
+      "sha256": "72bef3378e73ed5d0666b3bc00a3c0771c52cd02aaccee341aa62ca2b7169235"
+    },
+    {
+      "file": "screenshots/merged-home-chat-1280.png",
+      "sha256": "0d78b50b70bdd1d95bd040452ae5050818f01b1ec5da888564c8e8f7f07f1ddb"
+    },
+    {
+      "file": "screenshots/reading-1440.png",
+      "sha256": "f56d688a1c0920d22c06e71b2a7a1925202a9c40558f105088324eb81f9afe98"
+    },
+    {
+      "file": "screenshots/teacher-answer-1440.png",
+      "sha256": "100bbb186290530da5f4ea460b899aa1035ed374243ce7b9b97b98fa84efc379"
+    },
+    {
+      "file": "screenshots/wide-panel-1280.png",
+      "sha256": "8f7a4771d42c9494ec4679643608dca9f083a1a3b222f616cc7b8a807b41f226"
+    },
+    {
+      "file": "src/App.jsx",
+      "sha256": "b775cc44cb3978277bb8a7cf122361017c8c53f1c6559951ac184ebb3943d1d6"
+    },
+    {
+      "file": "src/main.jsx",
+      "sha256": "5545474924e9e3e6c7f601e2a1f4e6f7dc9ee1b4712d7881a4efd13137ac42da"
+    },
+    {
+      "file": "src/merged-flow.css",
+      "sha256": "05e1e6b88d54e8c240792d985e0c455cef96cd6d0dbb56a9a5a982206ec9df83"
+    },
+    {
+      "file": "src/merged-flow.jsx",
+      "sha256": "cb86c51538e9742907185c8484b3c9a997b1bc5fa1452e4ef944ac8b1477c99d"
+    },
+    {
+      "file": "src/prototype.css",
+      "sha256": "ef6ead7281dd916da042d543893640e8fb5c3a867b813f229ca335236b68b6bd"
+    },
+    {
+      "file": "src/styles.css",
+      "sha256": "6d4a4e5b52195d3aa0be10bca089f34ad9afe6cf92980acaa8a82f40b76da04b"
+    }
+  ]
+}

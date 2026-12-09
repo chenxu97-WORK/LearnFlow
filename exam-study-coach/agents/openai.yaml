@@ -1,0 +1,6 @@
+interface:
+  display_name: "考试突击学习代理"
+  short_description: "多考试课程出题、批改、档案记录与间隔回测"
+  default_prompt: "使用 $exam-study-coach 继续当前工作区的考试突击学习。"
+policy:
+  allow_implicit_invocation: true

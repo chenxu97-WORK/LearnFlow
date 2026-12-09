@@ -1,0 +1,316 @@
+.home-dashboard {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.home-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.2rem 0 0.15rem;
+}
+
+.home-page-heading > div:first-child {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.home-dashboard .home-eyebrow {
+  color: #1677ff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.home-page-heading h1.ant-typography {
+  margin: 0;
+  color: #102a43;
+  font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.home-course-tag.ant-tag {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #d6e4ff;
+  border-radius: 999px;
+  background: #f0f6ff;
+  color: #1458b8;
+  font-size: 0.78rem;
+}
+
+.home-warning {
+  border-radius: 0.8rem;
+}
+
+.home-hero.ant-card {
+  overflow: hidden;
+  border: 1px solid #d8e8fb;
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(circle at 84% 10%, rgb(255 255 255 / 85%), transparent 30%),
+    linear-gradient(120deg, #f1f7ff 0%, #e7f2ff 56%, #f7fbff 100%);
+  box-shadow: 0 12px 32px rgb(22 119 255 / 7%);
+}
+
+.home-hero .ant-card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 260px);
+  align-items: center;
+  gap: 2rem;
+  min-height: 260px;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.home-hero-copy {
+  min-width: 0;
+}
+
+.home-hero-label {
+  color: #1458b8;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.home-hero-copy h2.ant-typography {
+  margin: 0.85rem 0 0.6rem;
+  color: #102a43;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
+.home-hero-message {
+  max-width: 620px;
+  margin: 0 0 1.35rem;
+  color: #52677f;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.home-hero-progress {
+  display: flex;
+  min-height: 194px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.2rem;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 62%);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.home-progress-count {
+  color: #1458b8;
+  font-size: 1.8rem;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+}
+
+.home-progress-count small {
+  color: #8091a5;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+
+.home-plan-number {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  color: #1458b8;
+}
+
+.home-plan-number strong {
+  font-size: 3.5rem;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.home-plan-number span {
+  color: #52677f;
+  font-size: 0.95rem;
+}
+
+.home-ready-icon {
+  color: #1677ff;
+  font-size: 2rem;
+}
+
+.home-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-metric.ant-card,
+.home-reading-card.ant-card,
+.home-history-card.ant-card {
+  border: 1px solid #e7edf4;
+  border-radius: 0.95rem;
+  background: #fff;
+  box-shadow: 0 5px 18px rgb(15 45 75 / 3%);
+}
+
+.home-metric .ant-card-body {
+  display: grid;
+  gap: 0.85rem;
+  min-height: 170px;
+  padding: 1.15rem 1.25rem;
+}
+
+.home-metric-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.home-metric-icon,
+.home-section-icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.72rem;
+  background: #f0f6ff;
+  color: #1677ff;
+  font-size: 1rem;
+}
+
+.home-metric-value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  color: #102a43;
+}
+
+.home-metric-value strong {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.home-metric-value span {
+  color: #8091a5;
+  font-size: 0.85rem;
+}
+
+.home-metric-link,
+.home-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  color: #1677ff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-metric-link:hover,
+.home-card-action:hover {
+  color: #0958d9;
+}
+
+.home-next-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-reading-card .ant-card-body,
+.home-history-card .ant-card-body {
+  min-height: 224px;
+  padding: 1.35rem 1.45rem;
+}
+
+.home-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.home-section-heading h3.ant-typography {
+  margin: 0.1rem 0 0;
+  color: #102a43;
+  font-size: 1.08rem;
+}
+
+.home-reading-title {
+  margin: 0 0 0.25rem;
+  color: #243b53;
+  font-size: 0.98rem;
+  font-weight: 650;
+}
+
+.home-card-action {
+  display: flex;
+  margin: 0.75rem 0 0 -0.7rem;
+  padding: 0.35rem 0.7rem;
+}
+
+.home-history-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.home-history-stats > div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.home-history-stats strong {
+  color: #1458b8;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.home-history-stats .ant-typography {
+  font-size: 0.75rem;
+}
+
+.home-completed-link.ant-btn {
+  margin-top: 0.35rem;
+  border-color: #e4ebf3;
+  border-radius: 0.6rem;
+}
+
+@media (max-width: 900px) {
+  .home-hero .ant-card-body {
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-page-heading {
+    align-items: flex-start;
+  }
+
+  .home-hero .ant-card-body {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero-progress {
+    min-height: 150px;
+  }
+
+  .home-metrics,
+  .home-next-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .home-metric .ant-card-body {
+    min-height: 140px;
+  }
+}

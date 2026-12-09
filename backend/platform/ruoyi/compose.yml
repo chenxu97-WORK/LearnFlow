@@ -1,0 +1,75 @@
+name: learnflow-ruoyi
+
+services:
+  admin:
+    build:
+      context: ${RUOYI_SOURCE:?}/ruoyi-fastapi-frontend/react/web
+      args:
+        NGINX_CONFIG: bin/nginx.dockermy.conf
+    ports:
+      - "127.0.0.1:12580:80"
+    depends_on:
+      ruoyi-backend-my:
+        condition: service_healthy
+
+  ruoyi-backend-my:
+    build:
+      context: ${RUOYI_SOURCE:?}/ruoyi-fastapi-backend
+      dockerfile: Dockerfile.my
+      args:
+        PIP_INDEX_URL: https://pypi.org/simple
+    environment:
+      APP_DEFAULT_ENABLED_PLUGINS: ""
+      APP_IP_LOCATION_QUERY: "false"
+      JWT_SECRET_KEY: ${RUOYI_JWT_SECRET:?}
+      RUOYI_PLUGIN_FRONTEND_FRAMEWORK: react
+      DB_SOURCES: >-
+        {"primary":{"db_type":"mysql","db_host":"ruoyi-mysql","db_port":3306,
+        "db_username":"ruoyi","db_password":"${RUOYI_MYSQL_PASSWORD:?}",
+        "db_database":"ruoyi-fastapi","db_echo":false}}
+    volumes:
+      - admin-files:/app/vf_admin
+    depends_on:
+      ruoyi-mysql:
+        condition: service_healthy
+      ruoyi-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9099/captchaImage', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 30s
+
+  ruoyi-mysql:
+    image: mysql:8.0
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_general_ci", "--skip-character-set-client-handshake"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${RUOYI_MYSQL_ROOT_PASSWORD:?}
+      MYSQL_DATABASE: ruoyi-fastapi
+      MYSQL_USER: ruoyi
+      MYSQL_PASSWORD: ${RUOYI_MYSQL_PASSWORD:?}
+    volumes:
+      - admin-mysql-data:/var/lib/mysql
+      - ${RUOYI_SOURCE:?}/ruoyi-fastapi-backend/sql/ruoyi-fastapi.sql:/docker-entrypoint-initdb.d/ruoyi-fastapi.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -e 'SELECT 1 FROM sys_user LIMIT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  ruoyi-redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - admin-cache:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  admin-mysql-data:
+  admin-cache:
+  admin-files:

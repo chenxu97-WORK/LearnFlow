@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://department-training.local/contracts/document-qa.schema.json",
+  "$defs": {
+    "availability": {
+      "type": "object",
+      "required": ["available", "reason", "provider", "configured", "revision"],
+      "properties": {
+        "available": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "provider": { "enum": ["qwen4-max", "deepseek-v4.1-flash"] },
+        "configured": { "type": "boolean" },
+        "revision": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "required": ["sourceId", "document", "name", "page", "quote"],
+      "additionalProperties": false,
+      "properties": {
+        "sourceId": { "type": "string", "pattern": "^S[1-6]$" },
+        "document": { "type": "string" },
+        "name": { "type": "string" },
+        "page": { "type": "integer", "minimum": 1 },
+        "quote": { "type": "string", "minLength": 2 }
+      }
+    },
+    "preview": {
+      "allOf": [{ "$ref": "#/$defs/availability" }],
+      "type": "object",
+      "required": ["question", "fingerprint", "sources"],
+      "properties": {
+        "question": { "type": "string", "minLength": 1 },
+        "history": {
+          "type": "array",
+          "maxItems": 4,
+          "items": { "type": "string", "maxLength": 500 }
+        },
+        "reference": {
+          "type": "object",
+          "required": ["document", "page"],
+          "properties": {
+            "document": { "type": "string" },
+            "page": { "type": "integer", "minimum": 1 },
+            "quote": { "type": "string", "maxLength": 600 },
+            "pageOnly": { "type": "boolean" }
+          }
+        },
+        "fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "sources": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["sourceId", "document", "name", "page", "text"],
+            "properties": {
+              "page": { "type": "integer", "minimum": 1 },
+              "text": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "answer": {
+      "type": "object",
+      "required": [
+        "question",
+        "fingerprint",
+        "revision",
+        "provider",
+        "status",
+        "answer",
+        "citations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "question": { "type": "string" },
+        "fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "revision": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "provider": { "enum": ["qwen4-max", "deepseek-v4.1-flash"] },
+        "status": { "enum": ["answered", "insufficient", "uncertain"] },
+        "answer": { "type": "string", "minLength": 1 },
+        "explanation": { "type": "string" },
+        "citations": {
+          "type": "array",
+          "maxItems": 4,
+          "description": "General tutoring answers and direct image observations may have no lecture citation. Answers attributed to lecture material require verified citations.",
+          "items": { "$ref": "#/$defs/citation" }
+        },
+        "callId": { "type": "string" },
+        "model": { "type": ["string", "null"] }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["name", "page", "quote", "text", "fileUrl"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "page": { "type": "integer", "minimum": 1 },
+        "quote": { "type": "string", "minLength": 2 },
+        "text": { "type": "string" },
+        "fileUrl": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f5f5f5;
+  color: rgba(0, 0, 0, .88);
+  font: 14px/1.6 Inter, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+.layout { min-height: 100vh; display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+.workspace { border-right: 1px solid #dedede; padding: 36px 24px; background: #fafafa; }
+.brand { display: flex; align-items: center; gap: 14px; padding: 0 9px; color: #1677ff; font-size: 22px; font-weight: 700; }
+.brand .anticon { background: #e6f4ff; border-radius: 8px; padding: 9px; font-size: 18px; }
+.course { margin: 38px 0 24px; }
+.course > div { margin-top: 5px; padding: 8px 10px; background: white; border: 1px solid #d9d9d9; border-radius: 6px; }
+.workspace nav > div { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 6px; min-height: 44px; }
+.workspace nav > div:last-child { border-top: 1px solid #e5e5e5; margin-top: 24px; padding-top: 18px; }
+.workspace nav .selected { border-radius: 8px; box-shadow: inset 3px 0 #1677ff; color: #0958d9; background: #e6f4ff; font-weight: 600; }
+main { width: 100%; max-width: 1280px; padding: 36px clamp(28px, 4vw, 60px) 60px; margin: 0 auto; }
+.page-heading h1.ant-typography { margin: 0 0 4px; font-size: 32px; }
+.page-heading { margin-bottom: 24px; }
+.flows > .ant-card-body { padding: 0; }
+.flows .ant-table-cell { padding-inline: 22px; }
+.flow-detail { margin-top: 3px; color: #595959; }
+.drawer-footer, .prompt-title, .example-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.drawer-footer { min-height: 52px; }
+.prompt-title h5.ant-typography, .example-heading h5.ant-typography { margin: 0; }
+.prompt-title { margin-bottom: 6px; }
+.prompt-help { color: #595959; margin: 18px 0 24px; }
+.example { border: 1px solid #e6e6e6; border-radius: 8px; padding: 16px; background: #fafafa; }
+.example-heading { margin-bottom: 12px; }
+.example .ant-typography-secondary { color: #595959; }
+.example .ant-alert { margin-top: 12px; }
+.connection-card { margin-top: 16px; }
+.connection-card > .ant-card-body { padding: 18px; }
+.connection-fields { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(180px, 1fr); gap: 18px; }
+.credential-fields { margin: 20px 0 4px; }
+.ocr-model-list { border: 1px solid #f0f0f0; border-radius: 8px; padding: 4px 16px; margin-bottom: 24px; }
+.ocr-model-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; }
+.ocr-model-row + .ocr-model-row { border-top: 1px solid #f0f0f0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

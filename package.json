@@ -1,0 +1,48 @@
+{
+  "name": "exam-study-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "pnpm run build:frontend && node app/server.mjs",
+    "build:frontend": "vite build --config frontend/vite.config.js",
+    "test": "node --test tests/*.test.mjs",
+    "audit": "node app/cli.mjs audit",
+    "report": "node app/cli.mjs report",
+    "test:browser": "node tests/browser.mjs",
+    "test:materials-browser": "node tests/materials-browser.mjs",
+    "test:bulk-import-browser": "node tests/bulk-import-browser.mjs",
+    "test:delete-material-browser": "node tests/delete-material-browser.mjs",
+    "test:ai-browser": "node tests/training-ai-browser.mjs",
+    "test:qa-browser": "node tests/document-qa-browser.mjs",
+    "test:pdf-browser": "node tests/pdf-reader-browser.mjs",
+    "test:backup-browser": "node tests/backup-browser.mjs"
+  },
+  "dependencies": {
+    "@ant-design/icons": "6.2.1",
+    "@ant-design/plots": "^2.6.8",
+    "@ant-design/pro-components": "^3.1.16-0",
+    "@ant-design/x": "2.10.0",
+    "@rc-component/motion": "1.4.0",
+    "antd": "6.7.2",
+    "docx": "^9.16.2",
+    "eventsource-parser": "4.1.3",
+    "partial-json": "0.1.7",
+    "pdfjs-dist": "6.5.438",
+    "rc-tween-one": "3.0.6",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "ts-fsrs": "6.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "5.0.0",
+    "ajv": "8.17.1",
+    "playwright": "1.62.1",
+    "prettier": "3.10.1",
+    "sass": "1.89.0",
+    "vite": "7.0.0"
+  }
+}

@@ -1,0 +1,6 @@
+allowBuilds:
+  '@bundled-es-modules/glob': false
+  '@parcel/watcher': false
+  core-js-pure: false
+  style-dictionary: false
+  tesseract.js: false
